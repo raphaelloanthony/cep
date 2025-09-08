@@ -4,9 +4,16 @@ const form = document.querySelector('#enderecoForm');
 
 console.log(cepInput, buscarCepBtn, form)
 
+// Função para impedir letras no CEP
+function limparCep(valor){
+     return valor.replace(/\D/g, '');
+}
+
+
+
 // montando a função que chama o API e retorna os dados do CEP
 async function buscarCep() {
-    const cep = cepInput.value;
+    const cep = limparCep (cepInput.value);
 
     if (cep.length === 8) {
         try {
@@ -38,8 +45,9 @@ buscarCepBtn.addEventListener('click', buscarCep)
 
 // Máscara automática e permissão de apenas números
 cepInput.addEventListener('input', (e) => {
-    let valorDigitado = e.target.value.replace(/\D/g, '');
+    let valorDigitado = limparCep (e.target.value);
     if(valorDigitado.length > 5){
+        valorDigitado =
         valorDigitado = valorDigitado.slice(0, 5) + '-' + valorDigitado.slice(5, 8);
     }
     e.target.value = valorDigitado
