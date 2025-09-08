@@ -13,6 +13,9 @@ function limparCep(valor){
 
 // montando a função que chama o API e retorna os dados do CEP
 async function buscarCep() {
+
+    document.querySelector('#complemento').value = '';
+    document.querySelector('#numero').value = '';
     const cep = limparCep (cepInput.value);
 
     if (cep.length === 8) {
